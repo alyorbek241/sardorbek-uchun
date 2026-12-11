@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yangi yil tabrigi</title>
+<meta name="claude:search" content="Animated New Year greeting card in Uzbek. A night sky with falling snow and fireworks greets Sardorbek with a New Year message. Tap the screen to launch more fireworks. Also known as a Happy New Year e-card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Manrope:wght@500&display=swap">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--sky1:#0a1030;--sky2:#17265c;--sky3:#0e5a6b;--gold:#ffd873;--ice:#e8f4ff}
+html,body{height:100%;margin:0;background:#0a1030;overflow:hidden}
+body{background:linear-gradient(170deg,var(--sky1),var(--sky2) 55%,var(--sky3));background-size:100% 160%;animation:dawn 24s ease-in-out infinite alternate;font-family:'Manrope',system-ui,sans-serif;color:var(--ice)}
+@keyframes dawn{to{background-position:0 100%}}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none}
+.year{font-family:'Pacifico',cursive,serif;font-size:clamp(64px,19vw,180px);line-height:1;margin:0;color:var(--gold);text-shadow:0 0 28px rgba(255,216,115,.55),0 0 80px rgba(255,216,115,.25);animation:glow 3.2s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 18px rgba(255,216,115,.35),0 0 50px rgba(255,216,115,.15)}}
+h1{font-family:'Pacifico',cursive,serif;font-weight:400;font-size:clamp(26px,6.2vw,54px);line-height:1.35;margin:18px 0 0;max-width:15em;text-shadow:0 2px 20px rgba(5,10,40,.8);animation:rise 1.6s .3s both cubic-bezier(.2,.8,.2,1)}
+p{margin:22px 0 0;font-size:clamp(14px,2.6vw,18px);opacity:.75;animation:rise 1.6s 1.2s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){body,.year{animation:none}h1,p{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+  <div class="year">2027</div>
+  <h1>Sardorbek, yangi yilingiz bilan tabriklayman, dostim!</h1>
+  <p>Ekranga teging — salyut ochiladi</p>
+</main>
+<script>
+(function(){
+var cv=document.getElementById('c'),ctx=cv.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+var snow=[],sparks=[],rockets=[];
+var N=still?40:110;
+for(var i=0;i<N;i++)snow.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,v:Math.random()*.9+.35,s:Math.random()*Math.PI*2});
+var cols=['#ffd873','#ff8fa3','#8fe3ff','#c9a7ff','#b6ffb0','#ffffff'];
+function burst(x,y){
+  var c=cols[Math.floor(Math.random()*cols.length)],n=70;
+  for(var i=0;i<n;i++){var a=Math.PI*2*i/n,s=Math.random()*3.2+1.2;
+    sparks.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:Math.random()<.2?'#fff':c});}
+}
+function launch(tx,ty){rockets.push({x:tx!=null?tx:W*(.15+Math.random()*.7),y:H,ty:ty!=null?ty:H*(.12+Math.random()*.3),v:-(6+Math.random()*2)});}
+var t=0;
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,.85)';
+  for(var i=0;i<snow.length;i++){var f=snow[i];f.y+=f.v;f.s+=.02;f.x+=Math.sin(f.s)*.4;
+    if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}
+  if(!still){
+    t++;if(t%70===0)launch();
+    for(var j=rockets.length-1;j>=0;j--){var r=rockets[j];r.y+=r.v;
+      ctx.fillStyle='#ffe9a8';ctx.fillRect(r.x-1,r.y,2,8);
+      if(r.y<=r.ty){burst(r.x,r.y);rockets.splice(j,1)}}
+    for(var k=sparks.length-1;k>=0;k--){var p=sparks[k];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life-=.012;
+      if(p.life<=0){sparks.splice(k,1);continue}
+      ctx.globalAlpha=p.life;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2,0,6.283);ctx.fill();}
+    ctx.globalAlpha=1;
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener('pointerdown',function(e){if(!still)launch(e.clientX,e.clientY)});
+if(!still){setTimeout(function(){launch()},400);setTimeout(function(){launch()},1000)}
+frame();
+})();
+</script>
+</body>
+</html>
