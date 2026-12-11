@@ -1,2 +1,2 @@
-# sardorbek-uchun
+# sinfdoshlarim-uchun
 bayramingiz bilan
