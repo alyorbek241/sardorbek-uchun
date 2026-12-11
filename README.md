@@ -1,0 +1,2 @@
+# sardorbek-uchun
+bayramingiz bilan
