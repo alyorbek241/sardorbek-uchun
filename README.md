@@ -1,2 +1,2 @@
-# sinfdoshlarim-uchun
+# qizl_sayt
 bayramingiz bilan
